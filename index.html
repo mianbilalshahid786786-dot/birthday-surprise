@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A Little Something For Eisha Rana✨</title>
+
+  <meta property="og:title" content="A Little Something For Eisha Rana✨" />
+  <meta property="og:description" content="Today isn't just another day..." />
+  <meta property="og:image" content="./assets/photo1.jpg" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="rosePetalsLayer" class="rose-petals-layer" aria-hidden="true"></div>
+  <audio id="bgMusic" src="./assets/music.mp3" loop preload="auto"></audio>
+
+  <main class="app">
+    <!-- Top Step Bar (00 - 07) + Music Button -->
+    <header class="topbar">
+      <div id="stepStrip" class="step-strip" aria-label="Page numbers"></div>
+      <button id="audioToggleBtn" class="music-circle" type="button" title="Toggle music" aria-label="Toggle music">
+        ♪
+      </button>
+    </header>
+
+    <!-- 00: Screenshot Style Intro Page -->
+    <section class="screen active" data-step="0">
+      <div class="confetti-dots" aria-hidden="true"></div>
+
+      <div class="cat-badge">
+        <img id="catBadgeImg" src="./assets/cat.png" alt="Cute party cat" />
+        <svg id="catFallbackSvg" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="#fff8fb" />
+          <path d="M32 46 L26 24 L48 35 Z" fill="#fff" stroke="#e5a9be" stroke-width="3" />
+          <path d="M88 46 L94 24 L72 35 Z" fill="#fff" stroke="#e5a9be" stroke-width="3" />
+          <ellipse cx="60" cy="68" rx="34" ry="29" fill="#ffffff" stroke="#e5a9be" stroke-width="3" />
+          <polygon points="56,22 76,30 62,48" fill="#ffe169" stroke="#d4a017" stroke-width="2" />
+          <circle cx="48" cy="66" r="4" fill="#3a1c28" />
+          <circle cx="72" cy="66" r="4" fill="#3a1c28" />
+          <ellipse cx="38" cy="73" rx="6" ry="4" fill="#ff9ebb" opacity="0.7" />
+          <ellipse cx="82" cy="73" rx="6" ry="4" fill="#ff9ebb" opacity="0.7" />
+          <path d="M54 74 Q60 80 66 74" fill="none" stroke="#3a1c28" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <p id="eyebrowText" class="eyebrow">A LITTLE SOMETHING FOR EISHA RANA</p>
+      <h1 id="introHeading">It's Your Special Day</h1>
+      <div class="heart-divider" aria-hidden="true">❤️❤️❤️</div>
+      <p id="introSub1" class="subtext">Today isn't just another day...</p>
+      <p id="introSub2" class="subtext muted-line">
+        It's a day worth celebrating because you exist.
+      </p>
+
+      <button id="startBtn" class="btn-begin" type="button">Begin →</button>
+    </section>
+
+    <!-- 01: 4 Heart Balloons -->
+    <section class="screen" data-step="1">
+      <h2>Pop the 4 Love Balloons</h2>
+      <p class="subtext">Har balloon ke peeche ek dua chhupi hai.</p>
+
+      <div id="balloonGrid" class="balloon-grid"></div>
+      <p id="balloonStatus" class="status-text">0 / 4 popped</p>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button id="toCandleBtn" class="btn btn-primary next-btn" type="button" disabled>Next</button>
+      </div>
+    </section>
+
+    <!-- 02: Candle -->
+    <section class="screen" data-step="2">
+      <h2>Wish for something you want us to make happen together</h2>
+      <div class="candle-box">
+        <div id="flame" class="flame"></div>
+        <div class="candle"></div>
+        <button id="blowBtn" class="btn btn-secondary" type="button">
+          Ek wish mango aur phoonk maro
+        </button>
+        <p id="wishMsg" class="status-text"></p>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button id="toMemoriesBtn" class="btn btn-primary next-btn" type="button" disabled>Next</button>
+      </div>
+    </section>
+
+    <!-- 03: Memories -->
+    <section class="screen" data-step="3">
+      <h2>Memories</h2>
+      <div class="photo-card">
+        <img id="memoryImg" src="./assets/photo1.jpg" alt="Memory photo" />
+        <p id="memoryCaption" class="caption"></p>
+      </div>
+
+      <div class="photo-controls">
+        <button id="prevPhotoBtn" class="btn btn-ghost" type="button">Prev Photo</button>
+        <span id="photoCounter" class="status-text">1 / 4</span>
+        <button id="nextPhotoBtn" class="btn btn-ghost" type="button">Next Photo</button>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button class="btn btn-primary next-btn" type="button">Read Letter</button>
+      </div>
+    </section>
+
+    <!-- 04: Interactive Envelope -> Letter -->
+    <section class="screen" data-step="4">
+      <div class="letter-pill">✨ A Letter For My Love ✨</div>
+      <h2 class="envelope-heading">"Message From My Heart" 💗</h2>
+
+      <div id="envelopeStage" class="envelope-stage">
+        <button id="envelopeBtn" class="envelope-btn" type="button" aria-label="Tap the envelope to open">
+          <span class="envelope-back"></span>
+          <span class="envelope-paper-peek"></span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-seal" aria-hidden="true">💗</span>
+        </button>
+        <p id="envelopeHint" class="envelope-hint">Tap the envelope to open! 💌</p>
+      </div>
+
+      <div id="letterCard" class="letter-card hidden-letter">
+        <h2 id="letterTitle">Happy Birthday My Cute Baby 🥰✨</h2>
+        <p id="letterBody" class="letter-body"></p>
+        <p id="letterSign" class="letter-sign"></p>
+        <button id="closeEnvelopeBtn" class="btn btn-ghost seal-again-btn" type="button">
+          Close Envelope
+        </button>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button class="btn btn-primary next-btn" type="button">Next</button>
+      </div>
+    </section>
+
+    <!-- 05: Bonus Wish Card -->
+    <section class="screen" data-step="5">
+      <p class="eyebrow">05 • DUA</p>
+      <h2>For Every Tomorrow</h2>
+      <div class="letter-card center-card">
+        <p class="letter-body">
+          Har subah nayi umeed laye, har shaam sukoon de, aur tumhari har muskurahat salamat rahe.
+        </p>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button class="btn btn-primary next-btn" type="button">Next</button>
+      </div>
+    </section>
+
+    <!-- 06: Little Reminder -->
+    <section class="screen" data-step="6">
+      <p class="eyebrow">06 • REMINDER</p>
+      <h2>Never Forget</h2>
+      <div class="letter-card center-card">
+        <p class="letter-body">
+          Tum bohot special ho,jani💗 — aaj bhi aur hamesha bhi.
+        </p>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button class="btn btn-primary next-btn" type="button">Finale</button>
+      </div>
+    </section>
+
+    <!-- 07: Finale / Replay -->
+    <section class="screen" data-step="7">
+      <p class="eyebrow">07 • FINALE</p>
+      <h1>Happy Birthday, Eisha Rana 💗✨</h1>
+      <p class="subtext">Jab bhi dil kare, phir se open kar lena.</p>
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button id="replayBtn" class="btn-begin" type="button">Replay ↺</button>
+      </div>
+    </section>
+
+    <footer class="audio-status">
+      <span id="audioLabel">Tap Begin to start music</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
