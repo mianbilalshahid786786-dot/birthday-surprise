@@ -4,7 +4,6 @@ const CONFIG = {
   introHeading: "It's Your Special Day",
   introSub1: "Today isn't just another day...",
   introSub2: "It's a day worth celebrating because you exist.",
-  catImage: "./assets/cat.png",
   balloons: [
     { label: "Love", style: "is-heart", wish: "May Allah bless you always. ❤️" },
     { label: "Love", style: "is-heart", wish: "May all dreams come true. 🌸" },
@@ -12,10 +11,10 @@ const CONFIG = {
     { label: "Love", style: "is-heart", wish: "May Allah grant endless blessings. Ameen! 🥰" }
   ],
   memories: [
-    { src: "./assets/photo1.jpg", caption: "Jahan se sab kuch aur behtar lagne laga." },
-    { src: "./assets/photo2.jpg", caption: "Woh din jab hum bina wajah hi bohot hanse." },
-    { src: "./assets/photo3.jpg", caption: "Har tough waqt mein tumhara saath." },
-    { src: "./assets/photo4.jpg", caption: "Aaj ka din sirf tumhare naam." }
+    { src: "./photo1.png", caption: "Jahan se sab kuch aur behtar lagne laga." },
+    { src: "./photo2.png", caption: "Woh din jab hum bina wajah hi bohot hanse." },
+    { src: "./photo3.png", caption: "Har tough waqt mein tumhara saath." },
+    { src: "./photo4.png", caption: "Aaj ka din sirf tumhare naam." }
   ],
   letterTitle: "Happy Birthday My Cute Baby 🥰✨",
   letterBody:
@@ -47,7 +46,6 @@ const catBadge = document.querySelector(".cat-badge");
 const catBadgeImg = document.getElementById("catBadgeImg");
 catBadgeImg.onload = () => catBadge.classList.add("has-img");
 catBadgeImg.onerror = () => catBadge.classList.remove("has-img");
-catBadgeImg.src = CONFIG.catImage;
 
 // Build top step pills 00 .. 07
 const stepPills = screens.map((_, idx) => {
@@ -76,7 +74,7 @@ function syncAudioUI() {
 
 if (bgMusic) {
   bgMusic.addEventListener("error", () => {
-    audioLabel.textContent = "music.mp3 not found in ./assets/";
+    audioLabel.textContent = "music.mp3 not found at repository root";
   });
   bgMusic.addEventListener("play", syncAudioUI);
   bgMusic.addEventListener("pause", syncAudioUI);
@@ -91,7 +89,7 @@ async function toggleMusic(forcePlay = false) {
       bgMusic.pause();
     }
   } catch (_) {
-    audioLabel.textContent = "Tap music button or check ./assets/music.mp3";
+    audioLabel.textContent = "Tap music button or check ./music.mp3";
   }
   syncAudioUI();
 }
@@ -158,7 +156,7 @@ function setImageWithFallback(baseSrc, captionText) {
       memoryImg.src = candidates[i];
     } else {
       memoryImg.onerror = null;
-      memoryCaption.textContent = `Image missing: ${baseSrc} (./assets/ check karein)`;
+      memoryCaption.textContent = `Image missing: ${baseSrc} (check repository root)`;
     }
   };
   memoryImg.onload = () => {
